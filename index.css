@@ -1,0 +1,30 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { scroll-behavior: smooth; scroll-padding-top: 5rem; color-scheme: light; -webkit-tap-highlight-color: rgb(0 120 128 / 0.15); }
+  body { @apply bg-paper font-body text-ink antialiased; text-rendering: optimizeLegibility; }
+  a, button, label, summary { touch-action: manipulation; }
+  ::selection { background: #007880; color: #fff; }
+  :focus-visible { outline: 2px solid #007880; outline-offset: 3px; }
+  .on-dark :focus-visible { outline-color: #F5F6F3; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+  }
+}
+@layer components {
+  .wrap { @apply mx-auto w-full max-w-[80rem] px-5 md:px-8; }
+  .display { font-family: Anybody, system-ui, sans-serif; font-variation-settings: "wdth" 124; }
+  .display-sm { font-family: Anybody, system-ui, sans-serif; font-variation-settings: "wdth" 104; }
+  .btn { @apply inline-flex min-h-12 items-center justify-center rounded-full px-7 py-3 text-base font-semibold transition-colors duration-200; }
+  .btn-primary { @apply btn bg-primary text-white hover:bg-deep active:bg-ink; }
+  .btn-ghost { @apply btn border border-ink/30 text-ink hover:bg-ink hover:text-paper; }
+}
+
+@layer base {
+  a, button, label, select { touch-action: manipulation; }
+  html { -webkit-tap-highlight-color: rgb(0 120 128 / 0.2); color-scheme: light; }
+  h1, h2, h3 { text-wrap: balance; }
+}
